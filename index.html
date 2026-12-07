@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website portofolio pribadi.">
+  <title>Portofolio</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/runtime-config.js"></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="logo" id="logo" href="#home">Portofolio</a>
+    <nav aria-label="Navigasi utama"><a href="#about">Tentang</a><a href="#education">Pendidikan</a><a href="#experiences">Pengalaman</a><a href="#achievements">Prestasi</a><a href="#projects">Proyek</a><a href="#contact">Kontak</a></nav>
+    <button id="theme-toggle" type="button">Ganti tema</button>
+    <a class="pill" href="/admin/">Admin</a>
+  </div></header>
+  <main class="wrap" id="home">
+    <p id="notice" class="notice" hidden></p>
+    <div class="bento">
+      <div class="tile hero">
+        <h1 id="hero-name">Halo.</h1>
+        <p id="hero-headline" class="sub"></p>
+        <p id="hero-tagline"></p>
+        <div class="btns"><a class="btn" href="#projects">Lihat proyek</a><a id="resume" class="btn alt" hidden>Unduh CV</a></div>
+      </div>
+      <div class="tile photo"><img id="photo" alt="Foto profil" hidden><span id="photo-empty">Foto profil</span></div>
+      <div class="tile status" id="status">Selamat datang</div>
+    </div>
+    <section id="about" class="section"><h2>Tentang saya</h2><div><p id="about-text" class="text"></p><div id="meta" class="tags"></div></div></section>
+    <section id="education" class="section"><h2>Pendidikan</h2><div id="education-list" class="log"><p class="mute">Memuat...</p></div></section>
+    <section id="experiences" class="section"><h2>Pengalaman kerja</h2><div id="experiences-list" class="log"><p class="mute">Memuat...</p></div></section>
+    <section id="organizations" class="section"><h2>Organisasi</h2><div id="organizations-list" class="log"><p class="mute">Memuat...</p></div></section>
+    <section id="achievements" class="section"><h2>Prestasi</h2><div id="achievements-list" class="grid"><p class="mute">Memuat...</p></div></section>
+    <section id="certifications" class="section"><h2>Sertifikasi</h2><div id="certifications-list" class="grid"><p class="mute">Memuat...</p></div></section>
+    <section id="projects" class="section"><h2>Proyek pilihan</h2><div id="projects-list" class="grid"><p class="mute">Memuat...</p></div></section>
+    <section id="skills" class="section"><h2>Keahlian</h2><div id="skills-list"><p class="mute">Memuat...</p></div></section>
+    <section id="publications" class="section"><h2>Publikasi</h2><div id="publications-list" class="log"><p class="mute">Memuat...</p></div></section>
+    <section id="gallery" class="section"><h2>Galeri</h2><div id="gallery-list" class="grid"><p class="mute">Memuat...</p></div></section>
+    <section id="contact" class="contact"><h2>Mari terhubung</h2><div id="contact-links" class="btns"></div></section>
+    <footer>© <span id="year"></span> <span id="footer-name">Portofolio</span></footer>
+  </main>
+  <script type="module" src="/src/public.js"></script>
+</body>
+</html>
