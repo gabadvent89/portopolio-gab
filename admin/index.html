@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030712">
+  <title>Admin Dashboard | Portfolio CMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syncopate:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/runtime-config.js"></script>
+</head>
+<body>
+  <div class="cyber-grid"></div><div class="ambient-orb orb-blue"></div><div class="ambient-orb orb-pink"></div>
+  <main class="site-content admin-shell">
+    <section id="login-screen" class="flex min-h-screen items-center justify-center px-4 py-12">
+      <div class="glass w-full max-w-md rounded-3xl p-7 md:p-9">
+        <a href="/" class="font-mono text-xs text-sky-300"><i class="fa-solid fa-arrow-left mr-2"></i>Kembali ke website</a>
+        <div class="mb-8 mt-8 text-center"><div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-sky-400/30 bg-sky-400/10 text-2xl text-sky-300"><i class="fa-solid fa-shield-halved"></i></div><p class="section-kicker mt-5">PRIVATE ACCESS / AUTHORIZED ONLY</p><h1 class="font-cyber mt-3 text-2xl">ADMIN<span class="gradient-text">_PANEL</span></h1><p class="mt-3 text-sm text-slate-400">Masuk untuk mengelola seluruh konten portofolio.</p></div>
+        <div id="login-config-warning" class="mb-5 hidden rounded-xl border border-amber-400/30 bg-amber-400/10 p-3 text-sm leading-6 text-amber-100"></div>
+        <div id="login-error" class="mb-5 hidden rounded-xl border border-rose-400/30 bg-rose-400/10 p-3 text-sm leading-6 text-rose-100"></div>
+        <form id="login-form" class="space-y-4">
+          <div><label class="admin-label" for="login-email">EMAIL ADMIN</label><input class="admin-input" id="login-email" name="email" type="email" autocomplete="username" placeholder="email admin" required></div>
+          <div><label class="admin-label" for="login-password">PASSWORD</label><input class="admin-input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Password" required minlength="8"></div>
+          <button id="login-button" class="cyber-button w-full !py-3" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+        </form>
+        <p class="mt-6 text-center text-xs leading-5 text-slate-500">Akun admin dibuat melalui Supabase Authentication. Tidak ada fitur pendaftaran publik.</p>
+      </div>
+    </section>
+
+    <section id="admin-app" class="hidden min-h-screen">
+      <div id="sidebar-backdrop" class="fixed inset-0 z-50 hidden bg-black/70 md:hidden"></div>
+      <aside id="admin-sidebar" class="admin-sidebar fixed inset-y-0 left-0 z-[60] flex w-[270px] flex-col p-4">
+        <div class="flex items-center justify-between border-b border-white/10 px-2 pb-5 pt-2"><a href="/" class="font-cyber text-sm">PORTFOLIO<span class="text-pink-400">_CMS</span></a><button id="close-sidebar" class="text-slate-500 md:hidden" aria-label="Tutup menu"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="mt-5 rounded-xl border border-sky-400/15 bg-sky-400/5 p-3"><p class="font-mono text-[10px] text-sky-300">CONTROL CENTER</p><p class="mt-1 text-sm font-semibold text-white">Portfolio Manager</p><p id="admin-email-label" class="mt-1 break-all text-[11px] text-slate-500"></p></div>
+        <nav id="admin-navigation" class="mt-6 flex-1 space-y-1 overflow-y-auto" aria-label="Menu admin"></nav>
+        <div class="mt-4 space-y-2 border-t border-white/10 pt-4"><a href="/" target="_blank" rel="noopener noreferrer" class="admin-nav-button"><i class="fa-solid fa-arrow-up-right-from-square w-5"></i>Lihat Website</a><button id="logout-button" class="admin-nav-button w-full text-rose-300 hover:bg-rose-400/10"><i class="fa-solid fa-right-from-bracket w-5"></i>Keluar</button></div>
+      </aside>
+
+      <div class="min-h-screen md:pl-[270px]">
+        <header class="sticky top-0 z-40 border-b border-white/10 bg-slate-950/85 px-4 py-4 backdrop-blur-xl md:px-8">
+          <div class="mx-auto flex max-w-7xl items-center justify-between gap-3"><div class="flex min-w-0 items-center gap-3"><button id="open-sidebar" class="mobile-menu cyber-button !px-3 !py-2" aria-label="Buka menu"><i class="fa-solid fa-bars"></i></button><div class="min-w-0"><p class="section-kicker">PORTFOLIO CONTROL CENTER</p><h1 id="page-title" class="truncate text-lg font-bold text-white md:text-xl">Dashboard</h1></div></div><span class="data-chip hidden sm:inline-flex"><span class="h-2 w-2 rounded-full bg-emerald-400"></span>ADMIN SESSION</span></div>
+        </header>
+        <div class="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
+          <div id="page-description" class="mb-6 text-sm leading-6 text-slate-400">Ringkasan pengelolaan konten website.</div>
+          <div id="admin-content"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>
